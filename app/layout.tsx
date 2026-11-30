@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Link from "next/link";
-import Image from "next/image";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,53 +28,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <div className="min-h-dvh bg-zinc-200 text-zinc-950">
           <div className="mx-auto min-h-dvh flex w-full max-w-275 flex-col border-x border-zinc-300 bg-white">
-            <header className=" flex h-14 items-center justify-between border-b border-zinc-300 px-4 py-8 sm:px-6 sm:py-10">
-              <Link href="/">
-                <Image
-                  src="/next.svg"
-                  alt="Logo"
-                  width={100}
-                  height={100}
-                  priority
-                />
-              </Link>
-              <nav className="mt-4 flex items-center gap-4 text-sm font-medium text-zinc-600">
-                <ul className="flex space-x-4">
-                  <li>
-                    <Link
-                      href="/"
-                      className="text-lg font-medium hover:text-blue-500"
-                    >
-                      Home
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/about"
-                      className="text-lg font-medium hover:text-blue-500"
-                    >
-                      About
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/contact"
-                      className="text-lg font-medium hover:text-blue-500"
-                    >
-                      Contact
-                    </Link>
-                  </li>
-                </ul>
-              </nav>
-            </header>
+            <Header />
             <main className="flex-1 px-4 py-8 sm:px-6 sm:py-10">
               {children}
             </main>
-            <footer className="border-t border-zinc-300 px-4 py-8 sm:px-6 sm:py-10">
-              <p className="text-center text-sm text-zinc-500">
-                © {new Date().getFullYear()} My Blog. All rights reserved.
-              </p>
-            </footer>
+            <Footer />
           </div>
         </div>
       </body>
